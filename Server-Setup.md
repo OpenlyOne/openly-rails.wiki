@@ -20,6 +20,12 @@
 
         $ sudo apt-get install nodejs
 
+1. Install CMake (needed for Rugged2: Git repository management)
+
+        $ sudo add-apt-repository ppa:george-edison55/cmake-3.x
+        $ sudo apt-get update
+        $ sudo apt-get install cmake
+
 1. [Set up Nginx, rvm, and Rails](https://www.digitalocean.com/community/tutorials/deploying-a-rails-app-on-ubuntu-14-04-with-capistrano-nginx-and-puma) up to step 6
 
 1. Deploy environment variables
