@@ -54,7 +54,7 @@
 
 ## FAQ
 
-#### Error during `cap production deploy`: `Cannot create extension "citext"`
+### Error during `cap production deploy`: `Cannot create extension "citext"`
 
 Are you getting the following error when running your Capistrano deployment?
 
@@ -75,3 +75,32 @@ You will need to temporarily make your database user a superuser.
 4. Run `cap production deploy` from your local machine. This time it should succeed
 5. Remove superuser from your database user: `$ alter role your_user nosuperuser;`
 6. Leave PostgreSQL shell: `$ \q`
+
+### How can I set up Puma to automatically start (autostart) on (after) reboot?
+
+_If you're using systemctl / systemd (e.g. Ubuntu 16.04):_
+
+1. Add a puma service to the `/etc/systemd/system` directory:
+
+        $ cd /etc/systemd/system
+        $ sudo nano puma.service
+      
+2. Copy the contents from [this gist](https://gist.github.com/fwoelm/21fd86dc0842447e1470bfca329a3d63) into the puma.service file. See gist comments for modification instructions.
+
+3. Verify the new service. There should be no output.
+
+       $ sudo systemd-analyze verify puma.service
+
+4. Enable the service (so that it will be run on reboot)
+
+       $ sudo systemctl enable puma.service
+
+5. Verify that the status is enabled
+
+       $ sudo systemctl is-enabled puma.service
+
+6. Reboot and verify that puma auto restarts! (Be patient, it might take half a minute)
+
+_If you are using Upstart:_
+
+Take a look at this article: http://codepany.com/blog/rails-5-puma-capistrano-nginx-jungle-upstart/
