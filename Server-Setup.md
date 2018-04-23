@@ -37,7 +37,7 @@
         $ sudo add-apt-repository ppa:certbot/certbot
         $ sudo apt-get update
         $ sudo apt-get install certbot
-        $ sudo certbot certonly -a webroot --webroot-path /var/apps/upshift/shared/public -d <domain-name>
+        $ sudo certbot certonly -a webroot --webroot-path /var/apps/openly/shared/public -d <domain-name>
 
 1. Update Diffie-Hellman Parameters
 
