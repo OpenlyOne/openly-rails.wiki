@@ -1,1 +1,1 @@
-Welcome to the upshift wiki!
+Welcome to the Openly wiki!
